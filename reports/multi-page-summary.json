@@ -1,0 +1,334 @@
+{
+  "root_group": {
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": [
+      {
+        "name": "Homepage",
+        "path": "::Homepage",
+        "id": "cded41459867b5c9224144a4d6f189c4",
+        "groups": [],
+        "checks": [
+          {
+            "name": "Homepage: status is 200",
+            "path": "::Homepage::Homepage: status is 200",
+            "id": "8f28804aa4a8f2787cabf16b0b3de501",
+            "passes": 9,
+            "fails": 0
+          },
+          {
+            "id": "2bc23dd3f73ae24af0e156867ff6ae1d",
+            "passes": 9,
+            "fails": 0,
+            "name": "Homepage: response has body",
+            "path": "::Homepage::Homepage: response has body"
+          }
+        ]
+      },
+      {
+        "name": "Blog",
+        "path": "::Blog",
+        "id": "ee11bc5c44b0081819e1668021c44bc8",
+        "groups": [],
+        "checks": [
+          {
+            "name": "Blog: status is 200",
+            "path": "::Blog::Blog: status is 200",
+            "id": "be1aeedfaf28a909fec5f417ee668ef5",
+            "passes": 9,
+            "fails": 0
+          },
+          {
+            "id": "087d149e2c5b6d2e90536887dd9e0165",
+            "passes": 9,
+            "fails": 0,
+            "name": "Blog: response has body",
+            "path": "::Blog::Blog: response has body"
+          }
+        ]
+      },
+      {
+        "name": "Python Excel to PDF Article",
+        "path": "::Python Excel to PDF Article",
+        "id": "0c2ab1c28bef6bc5fd109b17d04a0e51",
+        "groups": [],
+        "checks": [
+          {
+            "name": "Python Excel to PDF Article: status is 200",
+            "path": "::Python Excel to PDF Article::Python Excel to PDF Article: status is 200",
+            "id": "49eaa781dec120a693661d30b70ef8e2",
+            "passes": 9,
+            "fails": 0
+          },
+          {
+            "name": "Python Excel to PDF Article: response has body",
+            "path": "::Python Excel to PDF Article::Python Excel to PDF Article: response has body",
+            "id": "1f78c6bec035d59f8282992d0eb43aeb",
+            "passes": 9,
+            "fails": 0
+          }
+        ]
+      }
+    ],
+    "checks": []
+  },
+  "options": {
+    "noColor": false,
+    "summaryTrendStats": [
+      "avg",
+      "min",
+      "med",
+      "max",
+      "p(90)",
+      "p(95)"
+    ],
+    "summaryTimeUnit": ""
+  },
+  "state": {
+    "isStdOutTTY": true,
+    "isStdErrTTY": true,
+    "testRunDurationMs": 37761.8544
+  },
+  "metrics": {
+    "http_req_sending": {
+      "values": {
+        "min": 0,
+        "med": 0.6593,
+        "max": 0.8728,
+        "p(90)": 0.7895,
+        "p(95)": 0.8039299999999999,
+        "avg": 0.5570185185185185
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "data_sent": {
+      "contains": "data",
+      "values": {
+        "count": 9786,
+        "rate": 259.15040867272666
+      },
+      "type": "counter"
+    },
+    "http_req_waiting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 628.900862962963,
+        "min": 23.8594,
+        "med": 189.5812,
+        "max": 5031.7468,
+        "p(90)": 1594.7361200000003,
+        "p(95)": 1763.8017999999997
+      }
+    },
+    "group_duration": {
+      "contains": "time",
+      "values": {
+        "avg": 1367.6663814814817,
+        "min": 42.1798,
+        "med": 419.4296,
+        "max": 6533.9282,
+        "p(90)": 3551.542660000003,
+        "p(95)": 5307.4972099999995
+      },
+      "type": "trend"
+    },
+    "http_req_failed": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "fails": 27,
+        "rate": 0,
+        "passes": 0
+      },
+      "thresholds": {
+        "rate<0.01": {
+          "ok": true
+        }
+      }
+    },
+    "data_received": {
+      "contains": "data",
+      "values": {
+        "count": 818042,
+        "rate": 21663.183998718032
+      },
+      "type": "counter"
+    },
+    "blog_response_time": {
+      "type": "trend",
+      "contains": "default",
+      "values": {
+        "avg": 783.5588666666667,
+        "min": 41.6191,
+        "med": 219.3885,
+        "max": 3015.994,
+        "p(90)": 2028.2069600000002,
+        "p(95)": 2522.1004799999996
+      }
+    },
+    "http_req_blocked": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 5116.7429,
+        "p(90)": 83.92672000000044,
+        "p(95)": 906.8207299999992,
+        "avg": 241.92949629629632,
+        "min": 0,
+        "med": 0
+      }
+    },
+    "http_req_receiving": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 0,
+        "med": 145.194,
+        "max": 2991.0759,
+        "p(90)": 1348.45208,
+        "p(95)": 2181.047109999999,
+        "avg": 495.0262925925926
+      }
+    },
+    "checks": {
+      "values": {
+        "rate": 1,
+        "passes": 54,
+        "fails": 0
+      },
+      "thresholds": {
+        "rate>0.99": {
+          "ok": true
+        }
+      },
+      "type": "rate",
+      "contains": "default"
+    },
+    "http_req_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 1124.484174074074,
+        "min": 41.6191,
+        "med": 419.4296,
+        "max": 5715.5797,
+        "p(90)": 2952.64366,
+        "p(95)": 3952.053039999999
+      },
+      "thresholds": {
+        "p(95)<1500": {
+          "ok": false
+        }
+      }
+    },
+    "vus_max": {
+      "values": {
+        "value": 3,
+        "min": 3,
+        "max": 3
+      },
+      "type": "gauge",
+      "contains": "default"
+    },
+    "http_reqs": {
+      "contains": "default",
+      "values": {
+        "count": 27,
+        "rate": 0.7150072587536909
+      },
+      "type": "counter"
+    },
+    "article_response_time": {
+      "type": "trend",
+      "contains": "default",
+      "values": {
+        "min": 125.4557,
+        "med": 319.7076,
+        "max": 5715.5797,
+        "p(90)": 4625.6929,
+        "p(95)": 5170.6363,
+        "avg": 1706.7277111111114
+      }
+    },
+    "iteration_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 11657.379319999998,
+        "avg": 7105.193666666666,
+        "min": 3454.9191,
+        "med": 5375.456,
+        "max": 12763.9432,
+        "p(90)": 10550.81544
+      }
+    },
+    "http_req_duration{expected_response:true}": {
+      "contains": "time",
+      "values": {
+        "min": 41.6191,
+        "med": 419.4296,
+        "max": 5715.5797,
+        "p(90)": 2952.64366,
+        "p(95)": 3952.053039999999,
+        "avg": 1124.484174074074
+      },
+      "type": "trend"
+    },
+    "http_req_tls_handshaking": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 3590.9608,
+        "p(90)": 72.38892000000038,
+        "p(95)": 518.8360499999997,
+        "avg": 164.2802925925926,
+        "min": 0,
+        "med": 0
+      }
+    },
+    "iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 9,
+        "rate": 0.23833575291789696
+      }
+    },
+    "homepage_response_time": {
+      "type": "trend",
+      "contains": "default",
+      "values": {
+        "p(95)": 1424.6067600000001,
+        "avg": 883.1659444444444,
+        "min": 190.454,
+        "med": 1029.1364,
+        "max": 1430.4852,
+        "p(90)": 1418.72832
+      }
+    },
+    "vus": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 1,
+        "min": 1,
+        "max": 3
+      }
+    },
+    "http_req_connecting": {
+      "contains": "time",
+      "values": {
+        "avg": 76.07107777777777,
+        "min": 0,
+        "med": 0,
+        "max": 1525.1522,
+        "p(90)": 11.21592000000006,
+        "p(95)": 358.92090999999965
+      },
+      "type": "trend"
+    }
+  }
+}

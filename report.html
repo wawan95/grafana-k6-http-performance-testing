@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>k6 Performance Test Report</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background: #f4f6f9;
+      color: #222;
+    }
+
+    h1 { color: #222; }
+
+    .container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 24px;
+    box-sizing: border-box;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin: 25px 0;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px #0001;
+    }
+
+    .card h3 {
+      font-size: 14px;
+      color: #666;
+      margin-top: 0;
+    }
+
+    .value {
+      font-size: 27px;
+      font-weight: bold;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      margin-top: 15px;
+    }
+
+    th, td {
+      padding: 13px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+
+    th { background: #e9eef5; }
+
+    .pass {
+      color: #16803c;
+      font-weight: bold;
+    }
+
+    .note {
+      background: white;
+      padding: 18px;
+      border-radius: 10px;
+      margin-top: 25px;
+    }
+    #exportPdf {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 15px 0;
+    }
+
+    #exportPdf:hover {
+    background: #1d4ed8;
+    }
+
+    @media print {
+    #exportPdf {
+        display: none;
+    }
+    .card canvas {
+    max-width: 100%;
+    }
+}
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <h1>k6 Performance Test Report</h1>
+  <button id="exportPdf" onclick="exportPDF()">
+    Export PDF
+  </button>
+  <p>Website: sugengkurniawan.web.id</p>
+  <p>Tool: Grafana k6</p>
+  <p>Test Type: HTTP Response Time & Validation</p>
+  <h2> Environment</h2>
+    <p>- Virtual Users: 1 VU per test</p>
+    <p>- Test Duration: 20 seconds per page</p>
+    <p>- Hosting: GitHub Pages</p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Total Requests</h3>
+      <div class="value" id="requests">-</div>
+    </div>
+
+    <div class="card">
+      <h3>Failed Requests</h3>
+      <div class="value" id="failed">-</div>
+    </div>
+
+    <div class="card">
+      <h3>Average Response Time</h3>
+      <div class="value" id="average">-</div>
+    </div>
+
+    <div class="card">
+      <h3>Highest Page P95</h3>
+      <div class="value" id="p95">-</div>
+    </div>
+  </div>
+    <h2>Response Time Comparison</h2>
+
+    <div class="card">
+    <canvas id="responseChart"></canvas>
+    </div>
+  <h2>Page Performance Results</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Page</th>
+        <th>Requests</th>
+        <th>Average (ms)</th>
+        <th>P95 (ms)</th>
+        <th>Checks</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="results">
+      <tr><td colspan="6">Loading report...</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <h3>Test Summary</h3>
+    <p id="summary">Loading...</p>
+    <p><strong>Note:</strong> This test measures HTTP responses from a static website hosted on GitHub Pages. It does not measure backend or database performance.</p>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+async function loadReport() {
+  const pages = [
+    { name: "Homepage", file: "reports/homepage-summary.json" },
+    { name: "Blog", file: "reports/blog-summary.json" },
+    { name: "Article", file: "reports/article-summary.json" }
+  ];
+
+  const results = [];
+
+  for (const page of pages) {
+    try {
+      const response = await fetch(page.file);
+
+      if (!response.ok) {
+        throw new Error("File not found");
+      }
+
+      const data = await response.json();
+      const metrics = data.metrics;
+
+      results.push({
+        name: page.name,
+        requests: metrics.http_reqs.values.count,
+        average: metrics.http_req_duration.values.avg,
+        p95: metrics.http_req_duration.values["p(95)"],
+        checks: metrics.checks.values.passes,
+        checkFails: metrics.checks.values.fails,
+        failedRate: metrics.http_req_failed.values.rate
+      });
+    } catch (error) {
+      console.error(page.name, error);
+    }
+  }
+
+  if (results.length === 0) {
+    document.getElementById("results").innerHTML =
+      '<tr><td colspan="6">No report data found. Check JSON files.</td></tr>';
+    return;
+  }
+
+  const totalRequests = results.reduce((sum, r) => sum + r.requests, 0);
+  const totalFailed = results.reduce((sum, r) =>
+    sum + (r.failedRate * r.requests), 0);
+
+  const average = results.reduce((sum, r) =>
+    sum + r.average * r.requests, 0) / totalRequests;
+
+  const allChecksPassed = results.every(r => r.checkFails === 0);
+
+  document.getElementById("requests").textContent = totalRequests;
+  document.getElementById("failed").textContent = totalFailed.toFixed(0);
+  document.getElementById("average").textContent = average.toFixed(2) + " ms";
+
+  // P95 ditampilkan per halaman dalam tabel, bukan digabungkan.
+  document.getElementById("p95").textContent =
+    Math.max(...results.map(r => r.p95)).toFixed(2) + " ms";
+
+  document.getElementById("results").innerHTML = results.map(r => `
+    <tr>
+      <td>${r.name}</td>
+      <td>${r.requests}</td>
+      <td>${r.average.toFixed(2)}</td>
+      <td>${r.p95.toFixed(2)}</td>
+      <td>${r.checks} passed, ${r.checkFails} failed</td>
+      <td class="${r.failedRate === 0 && r.checkFails === 0 ? "pass" : ""}">
+        ${r.failedRate === 0 && r.checkFails === 0 ? "PASS" : "CHECK"}
+      </td>
+    </tr>
+  `).join("");
+
+  document.getElementById("summary").textContent =
+    `Tested ${results.length} pages with ${totalRequests} HTTP requests. ` +
+    `${allChecksPassed ? "All functional checks passed." : "Some checks failed."}`;
+    const ctx = document.getElementById("responseChart");
+
+    new Chart(ctx, {
+    type: "bar",
+    data: {
+        labels: results.map(r => r.name),
+        datasets: [
+        {
+            label: "Average Response Time (ms)",
+            data: results.map(r => r.average),
+            backgroundColor: "#3b82f6"
+        },
+        {
+            label: "P95 Response Time (ms)",
+            data: results.map(r => r.p95),
+            backgroundColor: "#f59e0b"
+        }
+        ]
+    },
+    options: {
+    responsive: true,
+    maintainAspectRatio: true,
+    layout: {
+        padding: {
+        left: 10,
+        right: 30,
+        top: 10,
+        bottom: 10
+        }
+    },
+    scales: {
+        y: {
+            beginAtZero: true,
+            title: {
+            display: true,
+            text: "Response Time (ms)"
+            }
+        }
+        }
+    }
+    });
+}
+
+loadReport();
+    
+async function exportPDF() {
+  const button = document.getElementById("exportPdf");
+  const report = document.querySelector(".container");
+
+  try {
+    button.disabled = true;
+    button.textContent = "Generating PDF...";
+    button.style.display = "none";
+
+    // Beri waktu untuk menyelesaikan rendering grafik
+    await new Promise(resolve => setTimeout(resolve, 800));
+
+    const canvas = await html2canvas(report, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: "#f4f6f9",
+      windowWidth: report.scrollWidth,
+      windowHeight: report.scrollHeight
+    });
+
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF("p", "mm", "a4");
+
+    const pageWidth = pdf.internal.pageSize.getWidth();
+    const pageHeight = pdf.internal.pageSize.getHeight();
+
+    // Tinggi potongan canvas untuk setiap halaman PDF
+    const pageHeightPx = Math.floor(
+      canvas.width * pageHeight / pageWidth
+    );
+
+    let position = 0;
+    let pageNumber = 0;
+
+    while (position < canvas.height) {
+      const sliceHeight = Math.min(
+        pageHeightPx,
+        canvas.height - position
+      );
+
+      const pageCanvas = document.createElement("canvas");
+      pageCanvas.width = canvas.width;
+      pageCanvas.height = sliceHeight;
+
+      const context = pageCanvas.getContext("2d");
+
+      context.drawImage(
+        canvas,
+        0,
+        position,
+        canvas.width,
+        sliceHeight,
+        0,
+        0,
+        canvas.width,
+        sliceHeight
+      );
+
+      const imageData = pageCanvas.toDataURL("image/png");
+      const imageHeightMm = sliceHeight * pageWidth / canvas.width;
+
+      if (pageNumber > 0) {
+        pdf.addPage();
+      }
+
+      pdf.addImage(
+        imageData,
+        "PNG",
+        0,
+        0,
+        pageWidth,
+        imageHeightMm
+      );
+
+      position += sliceHeight;
+      pageNumber++;
+    }
+
+    pdf.save("k6-performance-test-report.pdf");
+
+  } catch (error) {
+    console.error("PDF export failed:", error);
+    alert("Failed to generate PDF. Please check the browser console.");
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "Export PDF";
+    button.style.display = "";
+  }
+}
+
+</script>
+
+</body>
+</html>
