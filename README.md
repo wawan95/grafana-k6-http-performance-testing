@@ -1,20 +1,41 @@
-# Performance Testing Portfolio with Grafana k6
+# Basic HTTP Performance Testing with Grafana k6
 
 A practical performance testing project using **Grafana k6** to evaluate HTTP response times, validate page availability, and generate performance reports for a personal website.
 
+**Website:** [https://sugengkurniawan.web.id/](https://sugengkurniawan.web.id/)
+
 ## Project Overview
 
-This project demonstrates basic performance testing using Grafana k6 against three pages of my personal portfolio website.
+This project demonstrates basic HTTP performance testing using Grafana k6.
 
-**Website:** https://sugengkurniawan.web.id/
+The objective is to evaluate HTTP response performance and validate the availability of selected pages on my personal website.
 
-**Technology:**
-- Grafana k6
-- JavaScript
-- HTML
-- Chart.js
-- html2canvas
-- jsPDF
+The tests cover three pages:
+- Homepage
+- Blog
+- Article
+
+Using Grafana k6, I created test scripts to send HTTP requests, validate response status codes, measure response times, and collect performance metrics.
+
+The project also includes a custom HTML dashboard and PDF report to visualize and document the test results.
+
+This is an introductory performance testing project focused on HTTP response time and basic response validation under low-load conditions.
+
+## Tools & Technologies
+
+### Performance Testing
+- **Grafana k6** – HTTP performance testing and metrics collection.
+- **JavaScript** – Writing and configuring k6 test scripts.
+
+### Reporting & Visualization
+- **HTML & CSS** – Building the performance test dashboard.
+- **Chart.js** – Visualizing performance metrics.
+- **html2canvas** – Capturing dashboard content for PDF export.
+- **jsPDF** – Generating PDF performance reports.
+
+### Test Environment
+- **GitHub Pages** – Hosting the target website.
+- **Visual Studio Code** – Test script development and project management.
 
 ## Test Scope
 
@@ -131,6 +152,27 @@ The website is hosted on GitHub Pages, which serves static content through its h
 Therefore, these tests measure HTTP response performance and basic availability. They do not measure backend processing, database performance, or real business transactions.
 
 The test uses a low virtual-user count and is intended as a portfolio demonstration, not a high-load capacity or stress test.
+
+## Key Learnings
+
+Through this project, I gained practical experience in:
+
+- Writing HTTP performance test scripts using Grafana k6.
+- Configuring Virtual Users (VUs), test duration, and think time.
+- Validating HTTP responses using k6 checks.
+- Measuring response times using built-in and custom Trend metrics.
+- Understanding performance metrics such as average response time and P95 latency.
+- Comparing HTTP performance across multiple website pages.
+- Generating JSON test summaries and building HTML/PDF performance reports.
+
+  ## References
+
+- [Grafana k6 Documentation](https://grafana.com/docs/k6/latest/)
+- [Getting Started with k6](https://grafana.com/docs/k6/latest/get-started/)
+- [HTTP Requests](https://grafana.com/docs/k6/latest/using-k6/http-requests/)
+- [Checks](https://grafana.com/docs/k6/latest/using-k6/checks/)
+- [Thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds/)
+- [k6 Glossary](https://grafana.com/docs/k6/latest/reference/glossary/)
 
 ## Author
 
